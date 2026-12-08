@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rustic House | Restaurant Gourmet · Tosagua, Manabí</title>
+    <meta name="description" content="Rustic House Restaurant Gourmet en Tosagua, Manabí, Ecuador. Cortes a la brasa, cocina gourmet, mariscos y cócteles de autor en Calle 24 de Mayo. Abierto todos los días de 17:30 a 22:30.">
+
+    <!-- Google Fonts: Cinzel, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#12151B',
+                        slateDark: '#1D222B',
+                        slateSoft: '#272E3A',
+                        gold: '#D4AF37',
+                        goldLight: '#E8CC75',
+                        goldBright: '#F1DC8F',
+                        goldDeep: '#B8933A',
+                        ivory: '#F8F6F1',
+                        ivoryWarm: '#EFEBE1',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#128C7E',
+                    },
+                    fontFamily: {
+                        cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           ESTILOS BASE Y TEXTURAS GOURMET - RUSTIC HOUSE
+           ========================================================= */
+        :root {
+            --bg-ivory: #F8F6F1;
+            --bg-charcoal: #12151B;
+            --gold: #D4AF37;
+            --gold-light: #E8CC75;
+        }
+
+        body {
+            background-color: var(--bg-ivory);
+            color: var(--bg-charcoal);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Textura sutil de puntos dorados */
+        .gourmet-dots {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Navbar transparente sobre el Hero -> Carbón translúcido con blur al hacer scroll */
+        .rustic-nav {
+            background: linear-gradient(180deg, rgba(18, 21, 27, 0.78) 0%, rgba(18, 21, 27, 0) 100%);
+            border-bottom: 1px solid rgba(232, 204, 117, 0.10);
+            transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .rustic-nav.nav-scrolled {
+            background: rgba(18, 21, 27, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        /* =========================================================
+           1. INTRO ANIMADA COREOGRAFIADA CON LOGO CIRCULAR SVG
+           ========================================================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                radial-gradient(circle at 50% 46%, rgba(212, 175, 55, 0.20) 0%, rgba(29, 34, 43, 0.45) 36%, transparent 68%),
+                linear-gradient(155deg, #1D222B 0%, #12151B 58%, #0B0D11 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+            will-change: transform, opacity;
+        }
+
+        #intro-overlay.intro-hidden {
+            transform: translateY(-100%);
+            opacity: 0.96;
+            pointer-events: none;
+        }
+
+        /* 1) Dibujo del anillo dorado exterior */
+        .ring-gold-draw {
+            stroke-dasharray: 1020;
+            stroke-dashoffset: 1020;
+            animation: drawStroke 1.05s cubic-bezier(0.45, 0, 0.2, 1) forwards 0.12s;
+        }
+
+        /* 2) Aparición del disco interior carbón */
+        .disc-bg-reveal {
+            opacity: 0;
+            transform-origin: 180px 180px;
+            transform: scale(0.92);
+            animation: scaleFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.38s;
+        }
+
+        /* 3) Círculo blanco superior del emblema */
+        .emblem-ring-draw {
+            stroke-dasharray: 290;
+            stroke-dashoffset: 290;
+            animation: drawStroke 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.65s;
+        }
+
+        /* 4) Ondas del cuchillo y tenedor */
+        .wave-reveal {
+            opacity: 0;
+            transform: translateX(-14px);
+            animation: slideRightFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.05s;
+        }
+
+        .wave-reveal-2 {
+            opacity: 0;
+            transform: translateX(14px);
+            animation: slideRightFade 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.18s;
+        }
+
+        /* 5) Entrada tipográfica escalonada */
+        .title-rustic {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: revealUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.38s;
+        }
+
+        .subtitle-gourmet {
+            opacity: 0;
+            transform: translateY(8px);
+            animation: revealUp 0.65s ease-out forwards 1.62s;
+        }
+
+        .city-tosagua {
+            opacity: 0;
+            transform: translateY(8px);
+            animation: revealUp 0.65s ease-out forwards 1.85s;
+        }
+
+        /* 6) Destello dorado recorriendo el emblema */
+        .logo-shine {
+            opacity: 0;
+            transform: translateX(-180px) skewX(-24deg);
+            animation: shineSweep 1.05s ease-in-out forwards 1.7s;
+        }
+
+        @keyframes drawStroke {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes scaleFadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideRightFade {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shineSweep {
+            0% { opacity: 0; transform: translateX(-180px) skewX(-24deg); }
+            45% { opacity: 0.7; }
+            100% { opacity: 0; transform: translateX(420px) skewX(-24deg); }
+        }
+
+        /* Reinicio limpio de animaciones al pulsar 'Ver intro' */
+        .intro-reset .ring-gold-draw,
+        .intro-reset .disc-bg-reveal,
+        .intro-reset .emblem-ring-draw,
+        .intro-reset .wave-reveal,
+        .intro-reset .wave-reveal-2,
+        .intro-reset .title-rustic,
+        .intro-reset .subtitle-gourmet,
+        .intro-reset .city-tosagua,
+        .intro-reset .logo-shine {
+            animation: none !important;
+        }
+
+        /* =========================================================
+           REVELADO AL HACER SCROLL
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Filtros activos */
+        .filter-btn.active {
+            background-color: #12151B;
+            color: #E8CC75;
+            border-color: #D4AF37;
+        }
+
+        /* =========================================================
+           BOTÓN FLOTANTE DE WHATSAPP + PIN DE MAPA
+           ========================================================= */
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.52); }
+            70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .wa-pulse-btn {
+            animation: waPulse 2.4s infinite;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .wa-bubble-float {
+            animation: floatBubble 3.2s ease-in-out infinite;
+        }
+
+        @keyframes pinPulse {
+            0% { transform: scale(0.85); opacity: 0.75; }
+            70% { transform: scale(1.7); opacity: 0; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+
+        .map-pin-ring {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pinPulse 2.2s ease-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-charcoal">
+
+    <!-- =========================================================
+         1. INTRO ANIMADA A PANTALLA COMPLETA CON LOGO CIRCULAR SVG
+         ========================================================= -->
+    <div id="intro-overlay" role="dialog" aria-label="Bienvenida a Rustic House Restaurant Gourmet">
+        <!-- Botón discreto 'Saltar intro' -->
+        <button id="skip-intro-btn" type="button"
+                class="absolute top-6 right-6 px-4 py-2 rounded-full border border-gold/35 bg-white/5 text-xs font-medium tracking-widest uppercase text-goldBright/90 hover:text-white hover:border-goldBright hover:bg-white/10 transition-colors">
+            Saltar intro →
+        </button>
+
+        <div class="relative flex flex-col items-center justify-center px-6 text-center max-w-md w-full">
+            <!-- LOGOTIPO CIRCULAR OFICIAL DE RUSTIC HOUSE EN SVG -->
+            <svg id="intro-rustic-svg" class="w-72 sm:w-80 md:w-[340px] h-auto drop-shadow-[0_0_38px_rgba(212,175,55,0.34)]" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo oficial Rustic House Restaurant Gourmet Tosagua">
+                <defs>
+                    <!-- Gradiente metálico dorado del anillo exterior -->
+                    <linearGradient id="introRingGold" x1="30" y1="25" x2="330" y2="335" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F1DC8F"/>
+                        <stop offset="35%" stop-color="#C9A243"/>
+                        <stop offset="68%" stop-color="#F1DC8F"/>
+                        <stop offset="100%" stop-color="#B8933A"/>
+                    </linearGradient>
+                    <!-- Fondo radial pizarra oscuro -->
+                    <radialGradient id="introDiscBg" cx="50%" cy="42%" r="58%">
+                        <stop offset="0%" stop-color="#28303D"/>
+                        <stop offset="100%" stop-color="#171B22"/>
+                    </radialGradient>
+                    <!-- Resplandor suave del anillo -->
+                    <filter id="goldGlow" x="-15%" y="-15%" width="130%" height="130%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <!-- Clip circular interno para el destello -->
+                    <clipPath id="introDiscClip">
+                        <circle cx="180" cy="180" r="154"/>
+                    </clipPath>
+                    <linearGradient id="introShineGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        <stop offset="50%" stop-color="#FFF6D6" stop-opacity="0.55"/>
+                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Fondo circular interior gris pizarra -->
+                <circle class="disc-bg-reveal" cx="180" cy="180" r="154" fill="url(#introDiscBg)"/>
+
+                <!-- Anillo exterior dorado metálico con resplandor cálido -->
+                <circle class="ring-gold-draw" cx="180" cy="180" r="160" stroke="url(#introRingGold)" stroke-width="10" filter="url(#goldGlow)"/>
+                <circle class="disc-bg-reveal" cx="180" cy="180" r="153" stroke="#F1DC8F" stroke-opacity="0.35" stroke-width="1"/>
+
+                <!-- Emblema superior centrado: Círculo blanco + ondas cuchillo/tenedor -->
+                <g>
+                    <circle class="emblem-ring-draw" cx="180" cy="112" r="44" stroke="#FFFFFF" stroke-width="4.2" fill="none"/>
+                    <!-- Onda superior: cuchillo/flama estilizada hacia la derecha -->
+                    <path class="wave-reveal"
+                          d="M138 109 C155 96, 174 99, 193 107 C204 111, 214 111, 222 106 C214 118, 200 120, 184 114 C167 108, 152 106, 138 112 Z"
+                          fill="#FFFFFF"/>
+                    <!-- Onda inferior: tenedor curvo con 3 puntas saliendo desde la izquierda -->
+                    <path class="wave-reveal-2"
+                          d="M140 121 C150 115, 162 114, 178 120 C193 126, 208 127, 221 119 C212 132, 194 134, 176 127 C164 122, 155 123, 146 129 C151 124, 154 122, 158 121 C151 121, 146 123, 142 126 C146 121, 150 119, 154 118 C148 118, 144 119, 140 121 Z"
+                          fill="#FFFFFF"/>
+                </g>
+
+                <!-- Tipografía principal: RUSTIC HOUSE (Small-caps en Cinzel) -->
+                <text class="title-rustic" x="180" y="205" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">
+                    <tspan font-size="35">R</tspan><tspan font-size="27">USTIC </tspan><tspan font-size="35">H</tspan><tspan font-size="27">OUSE</tspan>
+                </text>
+
+                <!-- Subtítulo: RESTAURANT GOURMET -->
+                <text class="subtitle-gourmet" x="180" y="229" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" fill="#F8F6F1" fill-opacity="0.92" letter-spacing="3.2">
+                    RESTAURANT GOURMET
+                </text>
+
+                <!-- Ciudad en la parte inferior: TOSAGUA -->
+                <text class="city-tosagua" x="180" y="295" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="15.5" fill="#FFFFFF" letter-spacing="2.8">
+                    TOSAGUA
+                </text>
+
+                <!-- Destello sutil sobre el círculo -->
+                <g clip-path="url(#introDiscClip)">
+                    <rect class="logo-shine" x="0" y="0" width="76" height="360" fill="url(#introShineGrad)"/>
+                </g>
+            </svg>
+
+            <!-- Barra de progreso dorada -->
+            <div class="mt-6 w-44 h-[2px] bg-white/10 overflow-hidden rounded-full">
+                <div id="intro-progress" class="h-full bg-gradient-to-r from-goldDeep via-goldBright to-gold w-0"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. NAVBAR FIJA TRANSPARENTE -> CARBÓN TRANSLÚCIDO AL SCROLL
+         ========================================================= -->
+    <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 rustic-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo compacto horizontal con emblema circular SVG de Rustic House -->
+            <a href="#inicio" class="flex items-center gap-3 group" aria-label="Rustic House Inicio">
+                <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(212,175,55,0.35)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="navRingGold" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F1DC8F"/>
+                            <stop offset="50%" stop-color="#D4AF37"/>
+                            <stop offset="100%" stop-color="#B8933A"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="53" fill="#1D222B" stroke="url(#navRingGold)" stroke-width="5"/>
+                    <circle cx="60" cy="60" r="30" stroke="#FFFFFF" stroke-width="2.8" fill="none"/>
+                    <path d="M33 58 C44 49, 56 51, 68 56 C75 59, 82 59, 87 56 C82 64, 73 65, 62 61 C51 57, 42 56, 33 60 Z" fill="#FFFFFF"/>
+                    <path d="M35 66 C42 62, 50 62, 60 66 C70 70, 79 70, 86 65 C80 73, 69 75, 58 70 C50 67, 44 68, 39 71 C43 68, 45 67, 48 66 C43 66, 39 67, 36 69 Z" fill="#FFFFFF"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block font-cinzel text-base sm:text-lg font-bold tracking-wider text-white">
+                        RUSTIC HOUSE
+                    </span>
+                    <span class="block text-[10px] font-semibold tracking-[0.26em] uppercase text-goldLight">
+                        Restaurant Gourmet · Tosagua
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navegación escritorio -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ivory/85">
+                <a href="#carta" class="hover:text-goldBright transition-colors">Carta</a>
+                <a href="#reservar" class="hover:text-goldBright transition-colors">Reservar</a>
+                <a href="#ubicacion" class="hover:text-goldBright transition-colors">Ubicación</a>
+                <button id="replay-intro-nav" type="button"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gold/35 bg-white/5 text-xs font-medium text-goldBright hover:bg-gold hover:text-charcoal transition-colors">
+                    <span>✦</span> Ver intro
+                </button>
+            </nav>
+
+            <!-- CTA WhatsApp + Menú móvil -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20reservar%20una%20mesa%20o%20conocer%20la%20carta%20de%20hoy%20en%20Tosagua."
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-goldDeep via-goldBright to-gold text-charcoal text-xs sm:text-sm font-bold shadow-lg shadow-black/35 hover:brightness-105 transition-all">
+                    <span>Reservar</span>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú"
+                        class="md:hidden p-2 rounded-xl border border-gold/35 text-goldBright hover:bg-white/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-lg border-t border-gold/20 px-6 py-5 space-y-4 shadow-2xl">
+            <a href="#carta" class="mobile-link block text-base font-medium text-ivory hover:text-goldBright">Nuestra Carta</a>
+            <a href="#reservar" class="mobile-link block text-base font-medium text-ivory hover:text-goldBright">Reservar / Pedir</a>
+            <a href="#ubicacion" class="mobile-link block text-base font-medium text-ivory hover:text-goldBright">Ubicación y Horarios</a>
+            <button id="replay-intro-mobile" type="button" class="block text-sm text-goldBright font-medium pt-2 border-t border-gold/15 w-full text-left">
+                ✦ Ver intro animada
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================================
+             3. HERO A PANTALLA COMPLETA (min-h-[100svh]) CON FOTO BASE64
+             ========================================================= -->
+        <section id="inicio" class="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-8 sm:pt-32 sm:pb-10 overflow-hidden bg-gradient-to-br from-[#12151B] via-[#1D222B] to-[#2B2417]">
+            <!-- Fotografía de fondo exacta proporcionada -->
+            <div class="absolute inset-0 overflow-hidden">
+                <img src="data:image/jpeg;base64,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"
+                     alt="Ambiente nocturno gourmet en Rustic House, Tosagua, Manabí"
+                     onerror="this.onerror=null; this.style.display='none';"
+                     class="w-full h-full object-cover object-center select-none">
+
+                <!-- Overlay degradado cinematográfico oscuro carbón/oro cálido -->
+                <div class="absolute inset-0"
+                     style="background:
+                        linear-gradient(95deg, rgba(18, 21, 27, 0.92) 0%, rgba(29, 34, 43, 0.74) 45%, rgba(18, 21, 27, 0.38) 80%, rgba(18, 21, 27, 0.30) 100%),
+                        linear-gradient(0deg, rgba(18, 21, 27, 0.94) 0%, rgba(18, 21, 27, 0.28) 38%, rgba(18, 21, 27, 0.42) 100%);">
+                </div>
+            </div>
+
+            <!-- Contenido principal sobre el Hero -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-auto py-8">
+                <div class="max-w-2xl space-y-6">
+                    <!-- Badges superiores: Estado en vivo Ecuador + Calificación real -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal/70 backdrop-blur-md border border-gold/35 text-xs font-semibold text-ivory shadow-lg">
+                            <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="live-status-text">Verificando horario en Tosagua...</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold/20 backdrop-blur-md border border-gold/45 text-xs font-bold text-goldBright">
+                            <span>★ 4.6</span>
+                            <span class="text-ivory/90 font-medium">· Tosagua, Manabí</span>
+                        </div>
+                    </div>
+
+                    <!-- Titular gourmet evocador -->
+                    <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-[3.7rem] font-bold text-ivory leading-[1.08] tracking-wide drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
+                        Fuego lento, <span class="text-goldBright">alta cocina</span> y noches inolvidables.
+                    </h1>
+
+                    <!-- Subtítulo -->
+                    <p class="font-serif text-xl sm:text-2xl italic text-ivory/85 leading-relaxed max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+                        Cortes selectos a la brasa, especialidades gourmet, mariscos y coctelería de autor en el corazón de Tosagua.
+                    </p>
+
+                    <!-- CTAs principales -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20reservar%20una%20mesa%20o%20hacer%20un%20pedido%20para%20hoy."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base shadow-xl shadow-black/40 transition-all hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.338a9.956 9.956 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2zm5.833 14.234c-.246.692-1.434 1.324-1.976 1.404-.503.075-1.158.106-1.872-.12-.434-.137-.991-.322-1.703-.629-2.996-1.293-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.198 1.044-2.498.274-.3.598-.375.798-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.249.6.847 2.072.922 2.222.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.283 1.67 2.078 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.748-.873.948-1.173.2-.3.4-.25.674-.15.274.1 1.745.823 2.045.973.3.15.499.225.574.35.075.125.075.724-.171 1.416z"/>
+                            </svg>
+                            Reservar / Pedir por WhatsApp
+                        </a>
+                        <a href="#carta"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/10 backdrop-blur-md border border-gold/45 text-goldBright font-semibold text-sm sm:text-base hover:bg-gold hover:text-charcoal transition-all">
+                            Ver nuestra carta
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra inferior glassmorphism con 3 diferenciadores rápidos -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl">
+                    <div class="flex items-center gap-3 rounded-2xl bg-charcoal/70 backdrop-blur-md border border-gold/25 px-4 py-3 text-ivory">
+                        <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 text-goldBright flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 2c2 3 4 5.2 4 8a4 4 0 1 1-8 0c0-2.8 2-5 4-8z"/>
+                                <path d="M8 21h8M12 14v7"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-semibold leading-tight">Cortes &amp; Parrilla Gourmet</p>
+                            <p class="text-[11px] text-ivory/70">Brasa viva y sabor de autor</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-charcoal/70 backdrop-blur-md border border-gold/25 px-4 py-3 text-ivory">
+                        <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 text-goldBright flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-semibold leading-tight">Atención todos los días</p>
+                            <p class="text-[11px] text-ivory/70">Lunes a Domingo · 17:30 – 22:30</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 rounded-2xl bg-charcoal/70 backdrop-blur-md border border-gold/25 px-4 py-3 text-ivory">
+                        <span class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 text-goldBright flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-semibold leading-tight">Ubicación céntrica</p>
+                            <p class="text-[11px] text-ivory/70">Calle 24 de Mayo · Tosagua</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. CARTA / ESPECIALIDADES FILTRABLE CON BOTÓN WHATSAPP
+             ========================================================= -->
+        <section id="carta" class="py-20 lg:py-28 bg-ivory gourmet-dots border-b border-charcoal/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold tracking-[0.28em] uppercase text-goldDeep">Selección del Chef</span>
+                    <h2 class="mt-2 font-cinzel text-3xl sm:text-5xl font-bold text-charcoal">
+                        Nuestra Carta Gourmet
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-charcoal/75">
+                        Explora nuestras especialidades a la brasa, mariscos y coctelería. Haz clic en cualquier plato para consultarlo o pedirlo por WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Filtros interactivos -->
+                <div class="reveal flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" role="tablist" aria-label="Filtrar carta de Rustic House">
+                    <button type="button" data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal/20 bg-white text-charcoal transition-all">
+                        Todos
+                    </button>
+                    <button type="button" data-filter="parrilla" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal/20 bg-white text-charcoal hover:border-gold transition-all">
+                        Parrilla &amp; Cortes
+                    </button>
+                    <button type="button" data-filter="gourmet" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal/20 bg-white text-charcoal hover:border-gold transition-all">
+                        Gourmet &amp; Mariscos
+                    </button>
+                    <button type="button" data-filter="cocteles" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal/20 bg-white text-charcoal hover:border-gold transition-all">
+                        Cócteles &amp; Postres
+                    </button>
+                </div>
+
+                <!-- Grid de 6 especialidades -->
+                <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- 1. Parrillada Rustic House -->
+                    <article data-category="parrilla" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Parrilla &amp; Cortes</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">Para compartir</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Parrillada Rustic House</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Selección generosa de cortes a la brasa, chorizo artesanal, pechuga marinada y guarniciones de la casa con chimichurri fresco.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar precio</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20consultar%20por%20la%20Parrillada%20Rustic%20House%20para%20compartir."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 2. Costillas BBQ Glaseadas -->
+                    <article data-category="parrilla" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Parrilla &amp; Cortes</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">Favorito</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Costillas BBQ Glaseadas a la Brasa</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Costillas tiernas de cocción lenta bañadas en nuestra salsa BBQ ahumada de la casa, acompañadas de papas rústicas y ensalada fresca.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar precio</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20me%20interesan%20las%20Costillas%20BBQ%20Glaseadas%20a%20la%20Brasa."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 3. Lomo Fino en Salsa de Champiñones -->
+                    <article data-category="gourmet" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Gourmet &amp; Mariscos</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">De Autor</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Lomo Fino en Salsa de Champiñones</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Medallón de lomo fino sellado al término de tu elección, cubierto con cremosa reducción de champiñones salteados y vino blanco.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar precio</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20consultar%20por%20el%20Lomo%20Fino%20en%20Salsa%20de%20Champi%C3%B1ones."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 4. Camarones al Ajillo Gourmet -->
+                    <article data-category="gourmet" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Gourmet &amp; Mariscos</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">Manabí</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Camarones al Ajillo Gourmet</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Camarones seleccionados salteados en mantequilla clarificada, ajo tostado, perejil fresco y un toque cítrico sobre guarnición especial.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar precio</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20me%20gustar%C3%ADa%20pedir%20los%20Camarones%20al%20Ajillo%20Gourmet."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 5. Hamburguesa Artesanal de la Casa -->
+                    <article data-category="parrilla" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Parrilla &amp; Cortes</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">Artesanal</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Hamburguesa Artesanal de la Casa</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Carne 100% res a la parrilla en pan brioche tostado, queso fundido, cebolla caramelizada, tocino crujiente y salsa especial Rustic.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar precio</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quiero%20pedir%20la%20Hamburguesa%20Artesanal%20de%20la%20Casa."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 6. Cócteles de Autor & Postre del Chef -->
+                    <article data-category="cocteles" class="menu-card reveal flex flex-col justify-between rounded-3xl bg-white p-7 border border-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-goldDeep bg-ivoryWarm px-3 py-1 rounded-full">Cócteles &amp; Postres</span>
+                                <span class="font-cinzel text-sm font-bold text-charcoal">Maridaje</span>
+                            </div>
+                            <h3 class="font-cinzel text-xl font-bold text-charcoal">Cócteles de Autor &amp; Postre del Chef</h3>
+                            <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                                Bebidas refrescantes con frutos tropicales, cócteles clásicos y postres artesanales diseñados para cerrar tu velada con broche de oro.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-goldDeep uppercase tracking-wider">Consultar carta</span>
+                            <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20ver%20las%20opciones%20de%20C%C3%B3cteles%20de%20Autor%20y%20Postres%20de%20hoy."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal hover:bg-whatsappDark text-goldBright hover:text-white text-xs font-semibold transition-colors">
+                                Pedir por WhatsApp →
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. RESERVA TU MESA O HAZ TU PEDIDO EN 1 CLIC POR WHATSAPP
+             ========================================================= -->
+        <section id="reservar" class="py-20 lg:py-24 bg-ivoryWarm border-b border-charcoal/10">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal rounded-[2.25rem] bg-white border border-gold/30 shadow-xl overflow-hidden">
+                    <div class="grid lg:grid-cols-12">
+                        <!-- Lado izquierdo carbón/oro -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-charcoal via-slateDark to-slateSoft text-ivory p-8 sm:p-10 flex flex-col justify-between">
+                            <div>
+                                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.26em] text-goldBright">Atención Inmediata</span>
+                                <h2 class="mt-3 font-cinzel text-3xl sm:text-4xl font-bold leading-tight text-white">
+                                    Reserva tu mesa o haz tu pedido en 1 clic
+                                </h2>
+                                <p class="mt-4 text-sm text-ivory/75 leading-relaxed">
+                                    Completa tus datos y enviaremos tu solicitud lista a nuestro WhatsApp oficial para confirmar tu mesa o preparar tu pedido.
+                                </p>
+                            </div>
+
+                            <div class="mt-8 space-y-3 pt-6 border-t border-gold/20 text-xs text-ivory/85">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-goldBright">✦</span>
+                                    <span>Lunes a Domingo de 17:30 a 22:30</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-goldBright">✦</span>
+                                    <span>WhatsApp oficial: +593 93 998 1831</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-goldBright">✦</span>
+                                    <span>Ideal para cenas, cumpleaños y reuniones</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lado derecho formulario -->
+                        <form id="whatsapp-booking-form" class="lg:col-span-7 p-8 sm:p-10 space-y-5">
+                            <div>
+                                <label for="booking-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal/75 mb-2">
+                                    Tu nombre
+                                </label>
+                                <input id="booking-name" type="text" required placeholder="Ej. Carlos Mendoza"
+                                       class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="booking-type" class="block text-xs font-bold uppercase tracking-wider text-charcoal/75 mb-2">
+                                        Tipo de atención
+                                    </label>
+                                    <select id="booking-type" class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                                        <option value="Reservar mesa">Reservar mesa</option>
+                                        <option value="Pedido para llevar">Pedido para llevar</option>
+                                        <option value="Celebración especial">Celebración especial</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="booking-guests" class="block text-xs font-bold uppercase tracking-wider text-charcoal/75 mb-2">
+                                        Número de personas
+                                    </label>
+                                    <select id="booking-guests" class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                                        <option value="2 personas">2 personas</option>
+                                        <option value="3 – 4 personas">3 – 4 personas</option>
+                                        <option value="5 – 6 personas">5 – 6 personas</option>
+                                        <option value="Más de 6 personas">Más de 6 personas</option>
+                                        <option value="Solo pedido para llevar">Solo pedido para llevar</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="booking-time" class="block text-xs font-bold uppercase tracking-wider text-charcoal/75 mb-2">
+                                    Horario preferido (17:30 – 22:30)
+                                </label>
+                                <select id="booking-time" class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all">
+                                    <option value="17:30 – 18:30">17:30 – 18:30</option>
+                                    <option value="18:30 – 19:30">18:30 – 19:30</option>
+                                    <option value="19:30 – 20:30" selected>19:30 – 20:30</option>
+                                    <option value="20:30 – 21:30">20:30 – 21:30</option>
+                                    <option value="21:30 – 22:30">21:30 – 22:30</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="booking-note" class="block text-xs font-bold uppercase tracking-wider text-charcoal/75 mb-2">
+                                    Nota adicional <span class="text-charcoal/45 normal-case font-normal">(opcional)</span>
+                                </label>
+                                <textarea id="booking-note" rows="2" placeholder="Ej. Cumpleaños, mesa tranquila o platos que deseas pedir..."
+                                          class="w-full px-4 py-3 rounded-2xl bg-ivory border border-charcoal/15 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-full bg-whatsappDark hover:bg-whatsapp text-white font-bold text-sm sm:text-base shadow-lg shadow-whatsappDark/25 transition-all duration-300 hover:-translate-y-0.5">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.338a9.956 9.956 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2zm5.833 14.234c-.246.692-1.434 1.324-1.976 1.404-.503.075-1.158.106-1.872-.12-.434-.137-.991-.322-1.703-.629-2.996-1.293-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.198 1.044-2.498.274-.3.598-.375.798-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.249.6.847 2.072.922 2.222.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.283 1.67 2.078 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.748-.873.948-1.173.2-.3.4-.25.674-.15.274.1 1.745.823 2.045.973.3.15.499.225.574.35.075.125.075.724-.171 1.416z"/>
+                                </svg>
+                                Enviar por WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. UBICACIÓN REAL EN TOSAGUA Y HORARIOS
+             ========================================================= -->
+        <section id="ubicacion" class="py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                    <!-- Información de sede -->
+                    <div class="lg:col-span-5 reveal flex flex-col justify-between space-y-6">
+                        <div>
+                            <span class="text-xs font-bold tracking-[0.26em] uppercase text-goldDeep">Visítanos en Tosagua</span>
+                            <h2 class="mt-2 font-cinzel text-3xl sm:text-4xl font-bold text-charcoal">
+                                Ubicación &amp; Horarios
+                            </h2>
+                            <p class="mt-3 text-sm text-charcoal/75 leading-relaxed">
+                                Te esperamos todas las noches en un ambiente cálido y acogedor sobre la Calle 24 de Mayo en Tosagua, Manabí.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Dirección con botón Copiar -->
+                            <div class="rounded-2xl bg-ivory p-5 border border-gold/25">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-widest text-goldDeep">Dirección exacta</p>
+                                        <p class="mt-1 text-sm font-semibold text-charcoal leading-relaxed">
+                                            Calle 24 de Mayo, Tosagua, Manabí, Ecuador.
+                                        </p>
+                                    </div>
+                                    <button type="button" onclick="copyText('Calle 24 de Mayo, Tosagua, Manabí, Ecuador', this)"
+                                            class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-gold hover:text-goldDeep transition-colors">
+                                        Copiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono / WhatsApp -->
+                            <div class="rounded-2xl bg-ivory p-5 border border-gold/25">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-[11px] font-bold uppercase tracking-widest text-goldDeep">Teléfono &amp; WhatsApp</p>
+                                        <p class="mt-1 font-cinzel text-xl font-bold text-charcoal">093 998 1831</p>
+                                        <p class="text-xs text-charcoal/60">+593 93 998 1831</p>
+                                    </div>
+                                    <button type="button" onclick="copyText('+593 93 998 1831', this)"
+                                            class="shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-gold hover:text-goldDeep transition-colors">
+                                        Copiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Horario real -->
+                            <div class="rounded-2xl bg-ivory p-5 border border-gold/25">
+                                <div class="flex items-center justify-between mb-2">
+                                    <p class="text-[11px] font-bold uppercase tracking-widest text-goldDeep">Horario de atención</p>
+                                    <span id="location-live-status" class="text-[11px] font-semibold text-emerald-700">● Todos los días</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-charcoal/75">Lunes a Domingo</span>
+                                    <span class="font-bold text-charcoal">17:30 – 22:30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa vectorial SVG estilizado en carbón y oro -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="h-full min-h-[390px] rounded-[2rem] bg-gradient-to-br from-charcoal via-slateDark to-slateSoft text-ivory p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-2xl border border-gold/25">
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold/30 text-xs font-medium text-goldBright">
+                                    Tosagua · Manabí
+                                </span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-gold/15 text-goldBright text-xs font-bold">
+                                    ★ 4.6 Gourmet
+                                </span>
+                            </div>
+
+                            <!-- Mapa vectorial SVG -->
+                            <div class="relative z-10 my-5 rounded-2xl bg-[#0F1218] border border-gold/20 overflow-hidden">
+                                <svg class="w-full h-60 sm:h-64" viewBox="0 0 600 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa de Rustic House en Calle 24 de Mayo, Tosagua, Manabí">
+                                    <!-- Manzanas -->
+                                    <rect x="28" y="22" width="175" height="92" rx="10" fill="#1B2029"/>
+                                    <rect x="255" y="22" width="315" height="92" rx="10" fill="#1B2029"/>
+                                    <rect x="28" y="162" width="175" height="94" rx="10" fill="#1B2029"/>
+                                    <rect x="255" y="162" width="315" height="94" rx="10" fill="#232934" stroke="#D4AF37" stroke-opacity="0.4"/>
+
+                                    <!-- Calle 24 de Mayo (Horizontal principal) -->
+                                    <rect x="0" y="124" width="600" height="28" fill="#0A0C10"/>
+                                    <line x1="0" y1="138" x2="600" y2="138" stroke="#D4AF37" stroke-opacity="0.6" stroke-dasharray="10 8" stroke-width="1.5"/>
+                                    <text x="440" y="142" text-anchor="middle" fill="#F1DC8F" font-size="11" font-weight="700" letter-spacing="2.2">CALLE 24 DE MAYO</text>
+
+                                    <!-- Vía transversal -->
+                                    <rect x="215" y="0" width="26" height="280" fill="#0A0C10"/>
+                                    <line x1="228" y1="0" x2="228" y2="280" stroke="#D4AF37" stroke-opacity="0.35" stroke-dasharray="8 8" stroke-width="1.2"/>
+                                    <text x="228" y="210" text-anchor="middle" fill="#E8CC75" fill-opacity="0.75" font-size="9.5" font-weight="600" transform="rotate(-90 228 210)" letter-spacing="1.6">CENTRO TOSAGUA</text>
+
+                                    <!-- Pin animado de Rustic House -->
+                                    <g transform="translate(272, 138)">
+                                        <circle class="map-pin-ring" cx="0" cy="0" r="22" fill="#D4AF37"/>
+                                        <circle cx="0" cy="0" r="11" fill="#E8CC75"/>
+                                        <circle cx="0" cy="0" r="4.5" fill="#12151B"/>
+                                        <rect x="18" y="-17" width="152" height="34" rx="17" fill="#12151B" stroke="#D4AF37" stroke-width="1.4"/>
+                                        <text x="94" y="4" text-anchor="middle" fill="#FFFFFF" font-family="'Cinzel', serif" font-size="12.5" font-weight="700" letter-spacing="1.2">RUSTIC HOUSE</text>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Botones Google Maps y Waze -->
+                            <div class="relative z-10 flex flex-col sm:flex-row gap-3">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Rustic+House+Calle+24+de+Mayo+Tosagua+Manabi+Ecuador"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-gradient-to-r from-goldDeep via-goldBright to-gold text-charcoal text-sm font-bold hover:brightness-105 transition-all shadow-md">
+                                    <span>Abrir en Google Maps</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                                <a href="https://waze.com/ul?q=Rustic%20House%20Calle%2024%20de%20Mayo%20Tosagua%20Ecuador&navigate=yes"
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-goldBright border border-gold/35 text-sm font-semibold transition-colors">
+                                    <span>Ir con Waze</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. BANNER FINAL DE ALTO CONTRASTE HACIA WHATSAPP
+             ========================================================= -->
+        <section class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-ivory">
+            <div class="max-w-6xl mx-auto reveal rounded-[2.5rem] bg-gradient-to-r from-charcoal via-slateDark to-charcoal text-ivory p-10 sm:p-14 lg:p-16 text-center relative overflow-hidden shadow-2xl border border-gold/30">
+                <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-48 bg-gold/20 blur-3xl rounded-full"></div>
+
+                <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.28em] text-goldBright">
+                        Esta noche en Tosagua
+                    </span>
+                    <h2 class="font-cinzel text-3xl sm:text-5xl font-bold leading-tight text-white">
+                        ¿Reservamos tu mesa para hoy?
+                    </h2>
+                    <p class="text-sm sm:text-base text-ivory/80 leading-relaxed">
+                        Escríbenos directamente por WhatsApp para reservar tu mesa, consultar los platos del día o realizar tu pedido para llevar.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20reservar%20una%20mesa%20para%20hoy%20o%20pedir%20la%20carta%20del%20d%C3%ADa."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-whatsapp hover:bg-whatsappDark text-white font-bold text-base shadow-xl shadow-black/35 transition-all duration-300 hover:-translate-y-0.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.338a9.956 9.956 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2zm5.833 14.234c-.246.692-1.434 1.324-1.976 1.404-.503.075-1.158.106-1.872-.12-.434-.137-.991-.322-1.703-.629-2.996-1.293-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.198 1.044-2.498.274-.3.598-.375.798-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.249.6.847 2.072.922 2.222.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.283 1.67 2.078 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.748-.873.948-1.173.2-.3.4-.25.674-.15.274.1 1.745.823 2.045.973.3.15.499.225.574.35.075.125.075.724-.171 1.416z"/>
+                            </svg>
+                            Escribir ahora por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         8. FOOTER NOCTURNO CON LOGO CIRCULAR SVG
+         ========================================================= -->
+    <footer class="bg-charcoal text-ivory/80 border-t border-gold/20 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center gap-6">
+            <!-- Logo circular oficial en SVG -->
+            <svg class="w-28 h-28 drop-shadow-[0_0_20px_rgba(212,175,55,0.28)]" viewBox="0 0 360 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Rustic House Restaurant Gourmet Tosagua">
+                <defs>
+                    <linearGradient id="footerRingGold" x1="30" y1="25" x2="330" y2="335" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#F1DC8F"/>
+                        <stop offset="50%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#B8933A"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="180" cy="180" r="154" fill="#1D222B"/>
+                <circle cx="180" cy="180" r="160" stroke="url(#footerRingGold)" stroke-width="10"/>
+                <circle cx="180" cy="112" r="44" stroke="#FFFFFF" stroke-width="4.2" fill="none"/>
+                <path d="M138 109 C155 96, 174 99, 193 107 C204 111, 214 111, 222 106 C214 118, 200 120, 184 114 C167 108, 152 106, 138 112 Z" fill="#FFFFFF"/>
+                <path d="M140 121 C150 115, 162 114, 178 120 C193 126, 208 127, 221 119 C212 132, 194 134, 176 127 C164 122, 155 123, 146 129 C151 124, 154 122, 158 121 C151 121, 146 123, 142 126 C146 121, 150 119, 154 118 C148 118, 144 119, 140 121 Z" fill="#FFFFFF"/>
+                <text x="180" y="205" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="600" fill="#FFFFFF" letter-spacing="1.5">
+                    <tspan font-size="35">R</tspan><tspan font-size="27">USTIC </tspan><tspan font-size="35">H</tspan><tspan font-size="27">OUSE</tspan>
+                </text>
+                <text x="180" y="229" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11.5" fill="#F8F6F1" letter-spacing="3.2">
+                    RESTAURANT GOURMET
+                </text>
+                <text x="180" y="295" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="15.5" fill="#FFFFFF" letter-spacing="2.8">
+                    TOSAGUA
+                </text>
+            </svg>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm">
+                <a href="#carta" class="hover:text-goldBright transition-colors">Nuestra Carta</a>
+                <a href="#reservar" class="hover:text-goldBright transition-colors">Reservar / Pedir</a>
+                <a href="#ubicacion" class="hover:text-goldBright transition-colors">Ubicación</a>
+                <button id="replay-intro-footer" type="button" class="text-goldBright hover:underline font-semibold">
+                    ✦ Ver intro
+                </button>
+            </div>
+
+            <p class="text-xs text-ivory/55 pt-4 border-t border-gold/15 w-full max-w-2xl">
+                © <span id="current-year"></span> Rustic House — Restaurant Gourmet · Calle 24 de Mayo, Tosagua, Manabí, Ecuador · WhatsApp: +593 93 998 1831
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         9. BOTÓN FLOTANTE PERSISTENTE DE WHATSAPP + BURBUJA CERRABLE
+         ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
+        <div id="wa-floating-bubble" class="wa-bubble-float hidden items-center gap-2.5 bg-white text-charcoal px-4 py-2.5 rounded-2xl rounded-br-sm shadow-xl border border-gold/35 text-xs sm:text-sm font-medium max-w-[270px]">
+            <span>¿Reservamos tu mesa para hoy? Escríbenos 🍽️</span>
+            <button id="close-wa-bubble" type="button" class="text-charcoal/45 hover:text-charcoal text-base leading-none pl-1" aria-label="Cerrar mensaje">
+                ×
+            </button>
+        </div>
+
+        <a href="https://wa.me/593939981831?text=Hola%20Rustic%20House%20%E2%9C%A8%2C%20quisiera%20reservar%20una%20mesa%20o%20hacer%20un%20pedido."
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Escribir por WhatsApp a Rustic House"
+           class="wa-pulse-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-whatsapp hover:bg-whatsappDark text-white flex items-center justify-center shadow-2xl transition-transform duration-300 hover:scale-105">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.338a9.956 9.956 0 0 0 4.925 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2zm5.833 14.234c-.246.692-1.434 1.324-1.976 1.404-.503.075-1.158.106-1.872-.12-.434-.137-.991-.322-1.703-.629-2.996-1.293-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.198 1.044-2.498.274-.3.598-.375.798-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.249.6.847 2.072.922 2.222.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.283 1.67 2.078 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.748-.873.948-1.173.2-.3.4-.25.674-.15.274.1 1.745.823 2.045.973.3.15.499.225.574.35.075.125.075.724-.171 1.416z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Toast de confirmación visual al copiar -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-charcoal text-goldBright border border-gold/35 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+        ¡Copiado al portapapeles!
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT INTEGRADO
+         ========================================================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------
+               1. NAVBAR ADAPTATIVA AL SCROLL
+               --------------------------------------------------------- */
+            const mainNavbar = document.getElementById('main-navbar');
+            function handleNavbarScroll() {
+                if (!mainNavbar) return;
+                if (window.scrollY > 40) {
+                    mainNavbar.classList.add('nav-scrolled');
+                } else {
+                    mainNavbar.classList.remove('nav-scrolled');
+                }
+            }
+            window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+            handleNavbarScroll();
+
+            /* ---------------------------------------------------------
+               2. INTRO ANIMADA COREOGRAFIADA (~3.2s)
+               --------------------------------------------------------- */
+            const introOverlay = document.getElementById('intro-overlay');
+            const introProgress = document.getElementById('intro-progress');
+            const skipIntroBtn = document.getElementById('skip-intro-btn');
+            const waBubble = document.getElementById('wa-floating-bubble');
+            const replayButtons = [
+                document.getElementById('replay-intro-nav'),
+                document.getElementById('replay-intro-mobile'),
+                document.getElementById('replay-intro-footer')
+            ];
+
+            let introTimeout = null;
+            let bubbleTimeout = null;
+
+            function hideIntro() {
+                if (introTimeout) clearTimeout(introTimeout);
+                introOverlay.classList.add('intro-hidden');
+                document.body.style.overflow = '';
+
+                if (bubbleTimeout) clearTimeout(bubbleTimeout);
+                bubbleTimeout = setTimeout(function () {
+                    if (waBubble && !waBubble.dataset.dismissed) {
+                        waBubble.classList.remove('hidden');
+                        waBubble.classList.add('flex');
+                    }
+                }, 1400);
+            }
+
+            function startIntroSequence() {
+                document.body.style.overflow = 'hidden';
+                introOverlay.classList.remove('intro-hidden');
+
+                if (introProgress) {
+                    introProgress.style.transition = 'none';
+                    introProgress.style.width = '0%';
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            introProgress.style.transition = 'width 3050ms linear';
+                            introProgress.style.width = '100%';
+                        });
+                    });
+                }
+
+                if (introTimeout) clearTimeout(introTimeout);
+                introTimeout = setTimeout(hideIntro, 3200);
+            }
+
+            function replayIntro() {
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu) mobileMenu.classList.add('hidden');
+
+                introOverlay.classList.add('intro-reset');
+                introOverlay.classList.remove('intro-hidden');
+                void introOverlay.offsetWidth;
+                introOverlay.classList.remove('intro-reset');
+                startIntroSequence();
+            }
+
+            if (skipIntroBtn) skipIntroBtn.addEventListener('click', hideIntro);
+            replayButtons.forEach(function (btn) {
+                if (btn) btn.addEventListener('click', replayIntro);
+            });
+
+            /* ---------------------------------------------------------
+               3. HORARIO EN VIVO DE ECUADOR (17:30 a 22:30 todos los días)
+               --------------------------------------------------------- */
+            function updateEcuadorLiveStatus() {
+                const dot = document.getElementById('live-status-dot');
+                const text = document.getElementById('live-status-text');
+                const locStatus = document.getElementById('location-live-status');
+                if (!dot || !text) return;
+
+                try {
+                    const now = new Date();
+                    const formatter = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Guayaquil',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    });
+                    const parts = formatter.formatToParts(now);
+                    const hour = parseInt(parts.find(p => p.type === 'hour')?.value || '0', 10);
+                    const minute = parseInt(parts.find(p => p.type === 'minute')?.value || '0', 10);
+                    const totalMinutes = hour * 60 + minute;
+
+                    // Abierto de 17:30 (1050 min) a 22:30 (1350 min)
+                    const isOpen = totalMinutes >= 1050 && totalMinutes < 1350;
+
+                    if (isOpen) {
+                        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                        text.textContent = 'Abierto ahora · Hasta las 22:30';
+                        if (locStatus) {
+                            locStatus.textContent = '● Abierto ahora';
+                            locStatus.className = 'text-[11px] font-semibold text-emerald-700';
+                        }
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-goldBright';
+                        text.textContent = 'Abrimos hoy a las 17:30 · Reserva por WhatsApp';
+                        if (locStatus) {
+                            locStatus.textContent = '● Abrimos 17:30';
+                            locStatus.className = 'text-[11px] font-semibold text-amber-700';
+                        }
+                    }
+                } catch (err) {
+                    text.textContent = 'Lunes a Domingo · 17:30 a 22:30';
+                }
+            }
+
+            /* ---------------------------------------------------------
+               4. FILTROS INTERACTIVOS DE LA CARTA
+               --------------------------------------------------------- */
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const menuCards = document.querySelectorAll('.menu-card');
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+
+                    menuCards.forEach(function (card) {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'todos' || category === filter) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            /* ---------------------------------------------------------
+               5. FORMULARIO DE RESERVA / PEDIDO A WHATSAPP (+593 93 998 1831)
+               --------------------------------------------------------- */
+            const bookingForm = document.getElementById('whatsapp-booking-form');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('booking-name').value.trim();
+                    const type = document.getElementById('booking-type').value;
+                    const guests = document.getElementById('booking-guests').value;
+                    const time = document.getElementById('booking-time').value;
+                    const note = document.getElementById('booking-note').value.trim();
+
+                    let message = 'Hola Rustic House ✨, mi nombre es ' + name + '.\n\n';
+                    message += '• Tipo de atención: ' + type + '\n';
+                    message += '• Personas: ' + guests + '\n';
+                    message += '• Horario preferido: ' + time;
+                    if (note) {
+                        message += '\n• Nota adicional: ' + note;
+                    }
+                    message += '\n\n¿Me podrían confirmar disponibilidad en Tosagua? ¡Muchas gracias!';
+
+                    const waUrl = 'https://wa.me/593939981831?text=' + encodeURIComponent(message);
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            /* ---------------------------------------------------------
+               6. MENÚ MÓVIL, BURBUJA CERRABLE Y COPIAR AL PORTAPAPELES
+               --------------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            const closeWaBubble = document.getElementById('close-wa-bubble');
+            if (closeWaBubble && waBubble) {
+                closeWaBubble.addEventListener('click', function () {
+                    waBubble.dataset.dismissed = 'true';
+                    waBubble.classList.add('hidden');
+                    waBubble.classList.remove('flex');
+                });
+            }
+
+            const toast = document.getElementById('toast-notification');
+            let toastTimer = null;
+
+            window.copyText = function (textToCopy, buttonEl) {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+
+                try {
+                    document.execCommand('copy');
+                    if (buttonEl) {
+                        const originalText = buttonEl.textContent;
+                        buttonEl.textContent = '¡Copiado!';
+                        setTimeout(function () {
+                            buttonEl.textContent = originalText;
+                        }, 1800);
+                    }
+                    if (toast) {
+                        toast.classList.remove('opacity-0');
+                        toast.classList.add('opacity-100');
+                        if (toastTimer) clearTimeout(toastTimer);
+                        toastTimer = setTimeout(function () {
+                            toast.classList.remove('opacity-100');
+                            toast.classList.add('opacity-0');
+                        }, 2000);
+                    }
+                } catch (err) {
+                    console.error('No se pudo copiar:', err);
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            };
+
+            /* ---------------------------------------------------------
+               7. INICIALIZACIÓN Y REVEAL AL HACER SCROLL
+               --------------------------------------------------------- */
+            function initScrollReveal() {
+                const revealElements = document.querySelectorAll('.reveal');
+                if (!('IntersectionObserver' in window)) {
+                    revealElements.forEach(function (el) { el.classList.add('visible'); });
+                    return;
+                }
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach(function (el) { observer.observe(el); });
+            }
+
+            window.addEventListener('DOMContentLoaded', function () {
+                startIntroSequence();
+                updateEcuadorLiveStatus();
+                setInterval(updateEcuadorLiveStatus, 60000);
+                initScrollReveal();
+                const yearEl = document.getElementById('current-year');
+                if (yearEl) yearEl.textContent = new Date().getFullYear();
+            });
+        })();
+    </script>
+</body>
+</html>
